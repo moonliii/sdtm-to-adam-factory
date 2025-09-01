@@ -1,0 +1,10 @@
+streamlit
+openai
+pandas
+openpyxl
+lxml
+PyMuPDF
+faiss-cpu
+pyreadstat
+xport
+sas7bdat
