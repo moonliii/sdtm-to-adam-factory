@@ -44,11 +44,6 @@ ENV/
 ehthumbs.db
 Thumbs.db
 
-# Project specific
-evaluation/
-data/user_uploads/
-*.log
-
 # API Keys and secrets
 .env
 config_local.py
@@ -58,7 +53,49 @@ config_local.py
 *.temp
 temp/
 tmp/
+*.log
 
 # FAISS index files
 *.faiss
 *.pkl
+
+# ============================================
+# 项目特定：运行时数据（不提交）
+# ============================================
+# 用户项目数据
+data/projects/
+
+# 用户上传文件
+data/user_uploads/
+
+# 评估结果
+data/evaluation/
+
+# FAISS 索引缓存
+data/knowledge_base/csr_specs/.csr_index/
+
+# 输出文件
+outputs/
+
+# ============================================
+# 测试、文档、脚本（不提交）
+# ============================================
+tests/
+docs/
+scripts/
+skills/
+
+# ============================================
+# 工具和实验目录（不提交）
+# ============================================
+.kiro/
+.hypothesis/
+src/experiment/
+src/evaluation/
+
+# ============================================
+# 其他项目文件夹（不提交）
+# ============================================
+sdtm-adam-pilot-project-master/
+AI平台-*/
+/CSR固定章节.pdf

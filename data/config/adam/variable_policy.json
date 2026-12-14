@@ -1,0 +1,183 @@
+{
+  "policy_version": "2026-03-14",
+  "max_variables": 80,
+  "repair_rounds": 2,
+  "min_variable_count_by_class": {
+    "ADSL": 42,
+    "BDS": 34,
+    "OCCDS": 34,
+    "ADTTE": 30
+  },
+  "spec_priority_variables": {
+    "COMMON": [
+      "STUDYID",
+      "USUBJID",
+      "SUBJID",
+      "SITEID",
+      "AGE",
+      "AGEU",
+      "SEX",
+      "RACE",
+      "ETHNIC",
+      "ARM",
+      "ARMCD",
+      "ACTARM",
+      "ACTARMCD",
+      "TRTP",
+      "TRTPN",
+      "TRTA",
+      "TRTAN",
+      "TRTSDT",
+      "TRTEDT",
+      "AVISIT",
+      "AVISITN",
+      "ADT",
+      "ADY",
+      "PARAM",
+      "PARAMCD",
+      "PARAMN",
+      "AVAL",
+      "BASE",
+      "CHG",
+      "PCHG",
+      "ABLFL",
+      "ANL01FL",
+      "ANL02FL",
+      "SAFFL",
+      "ITTFL",
+      "EFFFL",
+      "COMP8FL",
+      "COMP16FL",
+      "COMP24FL"
+    ],
+    "ADSL": [
+      "RFSTDTC",
+      "RFENDTC",
+      "DTHDTC",
+      "DTHFL",
+      "COUNTRY"
+    ],
+    "BDS": [
+      "ASEQ",
+      "AVALU",
+      "BASEU",
+      "VISITNUM",
+      "VISIT",
+      "ATPT",
+      "ATPTN",
+      "AWTARGET",
+      "AWRANGE",
+      "AWTDIFF"
+    ],
+    "OCCDS": [
+      "ASTDT",
+      "AENDT",
+      "TRTEMFL",
+      "AESEQ",
+      "CMSEQ",
+      "MHSEQ",
+      "EXSEQ",
+      "DSSEQ"
+    ]
+  },
+  "fallback_variables": {
+    "COMMON": [
+      {
+        "variable": "STUDYID",
+        "required": true,
+        "reason": "Study identifier.",
+        "source_sdtm": [
+          "DM"
+        ],
+        "source_columns": [
+          "DM.STUDYID"
+        ],
+        "derivation_type": "copy",
+        "evidence": "adam_core",
+        "confidence": 1.0
+      },
+      {
+        "variable": "USUBJID",
+        "required": true,
+        "reason": "Subject identifier.",
+        "source_sdtm": [
+          "DM"
+        ],
+        "source_columns": [
+          "DM.USUBJID"
+        ],
+        "derivation_type": "copy",
+        "evidence": "adam_core",
+        "confidence": 1.0
+      }
+    ],
+    "BDS": [
+      {
+        "variable": "PARAMCD",
+        "required": true,
+        "reason": "Parameter code.",
+        "source_sdtm": [],
+        "source_columns": [],
+        "derivation_type": "derived",
+        "evidence": "",
+        "confidence": 0.8
+      },
+      {
+        "variable": "PARAM",
+        "required": true,
+        "reason": "Parameter label.",
+        "source_sdtm": [],
+        "source_columns": [],
+        "derivation_type": "derived",
+        "evidence": "",
+        "confidence": 0.8
+      },
+      {
+        "variable": "AVAL",
+        "required": true,
+        "reason": "Analysis value.",
+        "source_sdtm": [],
+        "source_columns": [],
+        "derivation_type": "derived",
+        "evidence": "",
+        "confidence": 0.8
+      }
+    ],
+    "OCCDS": [
+      {
+        "variable": "ASTDT",
+        "required": false,
+        "reason": "Analysis start date.",
+        "source_sdtm": [],
+        "source_columns": [],
+        "derivation_type": "derived",
+        "evidence": "",
+        "confidence": 0.7
+      },
+      {
+        "variable": "AENDT",
+        "required": false,
+        "reason": "Analysis end date.",
+        "source_sdtm": [],
+        "source_columns": [],
+        "derivation_type": "derived",
+        "evidence": "",
+        "confidence": 0.7
+      }
+    ]
+  },
+  "anchor_variables": {
+    "COMMON": [
+      "STUDYID",
+      "USUBJID"
+    ],
+    "BDS": [
+      "PARAMCD",
+      "PARAM",
+      "AVAL"
+    ],
+    "ADSL": [
+      "SUBJID"
+    ]
+  }
+}

@@ -1,20 +1,48 @@
 import pandas as pd
-from typing import Dict, Any, Tuple, Union
+from typing import Dict, Tuple, Union
+import inspect
+import re
+
+
+_SERIES_NA_DTYPE_PATCHES = [
+    (
+        re.compile(
+            r"pd\.Series\(\s*pd\.NA\s*,\s*index\s*=\s*([^,\)\n]+)\s*,\s*dtype\s*=\s*(['\"])(?:float|float64|float32)\2\s*\)"
+        ),
+        "pd.Series(pd.NA, index=\\1, dtype=\\2Float64\\2)",
+    ),
+    (
+        re.compile(
+            r"pd\.Series\(\s*pd\.NA\s*,\s*index\s*=\s*([^,\)\n]+)\s*,\s*dtype\s*=\s*(['\"])(?:int|int64|int32)\2\s*\)"
+        ),
+        "pd.Series(pd.NA, index=\\1, dtype=\\2Int64\\2)",
+    ),
+]
+
+
+def _patch_generated_code(code_str: str) -> str:
+    if not isinstance(code_str, str) or not code_str:
+        return code_str
+    if "pd.Series" not in code_str or "pd.NA" not in code_str:
+        return code_str
+    patched = code_str
+    for pattern, repl in _SERIES_NA_DTYPE_PATCHES:
+        patched = pattern.sub(repl, patched)
+    return patched
 
 def execute_generated_code(
     code_str: str,
     sdtm_data: Dict[str, pd.DataFrame],
     target_adam_dataset: str,
-    **kwargs: Any
+    **adam_datasets: pd.DataFrame
 ) -> Tuple[Union[pd.DataFrame, None], Union[str, None]]:
-    """简化但稳健的代码执行"""
+    """执行生成的ADaM转换代码，支持ADaM依赖"""
     
     try:
         # 验证sdtm_data格式
         if not isinstance(sdtm_data, dict):
             return None, f"sdtm_data必须是字典类型，当前类型: {type(sdtm_data)}"
         
-        # 验证每个域都是DataFrame
         for domain, df in sdtm_data.items():
             if not isinstance(df, pd.DataFrame):
                 return None, f"SDTM域 {domain} 必须是DataFrame类型，当前类型: {type(df)}"
@@ -28,7 +56,7 @@ def execute_generated_code(
         }
         
         # 执行代码
-        exec(code_str, exec_globals)
+        exec(_patch_generated_code(code_str), exec_globals)
         
         # 获取函数
         function_name = f"transform_to_{target_adam_dataset.lower()}"
@@ -37,11 +65,24 @@ def execute_generated_code(
         
         transform_function = exec_globals[function_name]
         
+        # 检查函数签名
+        sig = inspect.signature(transform_function)
+        param_names = list(sig.parameters.keys())
+        
+        # 准备参数
+        args = [sdtm_data]
+        # print(param_names)
+        
+        # 添加ADaM依赖参数
+        for param_name in param_names[1:]:  # 跳过第一个sdtm_data参数
+            if param_name in adam_datasets:
+                args.append(adam_datasets[param_name])
+            else:
+                # 如果没有提供依赖数据集，传入空DataFrame
+                args.append(pd.DataFrame())
+        
         # 调用函数
-        if kwargs:
-            result_df = transform_function(sdtm_data, **kwargs)
-        else:
-            result_df = transform_function(sdtm_data)
+        result_df = transform_function(*args)
         
         # 验证结果
         if not isinstance(result_df, pd.DataFrame):
@@ -52,14 +93,5 @@ def execute_generated_code(
         
         return result_df, None
         
-    except SyntaxError as e:
-        return None, f"语法错误: {e.msg} (行 {e.lineno})"
-    except ImportError as e:
-        return None, f"导入错误: {str(e)}"
-    except IndentationError as e:
-        return None, f"缩进错误: {e.msg} (行 {e.lineno})"
-    except AttributeError as e:
-        return None, f"属性错误: {str(e)} - 请检查SDTM数据格式"
     except Exception as e:
         return None, f"执行错误: {type(e).__name__} - {str(e)}"
-

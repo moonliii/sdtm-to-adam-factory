@@ -1,0 +1,75 @@
+{
+  "improved_v3": {
+    "value_maps": {
+      "treatment_text": {
+        "PBO": "PLACEBO",
+        "PLACEBO": "PLACEBO",
+        "XAN_LO": "XANOMELINE LOW DOSE",
+        "XAN_HI": "XANOMELINE HIGH DOSE",
+        "XANOMELINE LOW DOSE": "XANOMELINE LOW DOSE",
+        "XANOMELINE HIGH DOSE": "XANOMELINE HIGH DOSE",
+        "SCREEN FAILURE": "SCREEN FAILURE"
+      },
+      "treatment_num": {
+        "1": "0",
+        "2": "81",
+        "3": "54",
+        "1.0": "0",
+        "2.0": "81",
+        "3.0": "54"
+      },
+      "paramcd_map": {
+        "CIBIC": "CIBICVAL",
+        "TTE": "TTDE"
+      },
+      "param_text_remove_suffixes": [
+        "CHANGE FROM PREVIOUS VISIT, RELATIVE TO NORMAL RANGE",
+        "CHANGE FROM PREVIOUS VISIT"
+      ],
+      "param_text_replace": {
+        "TIME TO FIRST DERMATOLOGIC EVENT": "TIME TO EVENT"
+      }
+    },
+    "column_projection_rules": [
+      ["AVISIT", "VISIT"],
+      ["AVISITN", "VISITNUM"],
+      ["ATPT", "AVISIT"],
+      ["ATPTN", "AVISITN"],
+      ["TRT01P", "TRTP"],
+      ["TRT01A", "TRTA"],
+      ["TREAT", "TRTP"],
+      ["TREAT", "TRTA"],
+      ["ACTARM", "TRTP"],
+      ["ACTARM", "TRTA"],
+      ["ARM", "TRTP"],
+      ["ARM", "TRTA"],
+      ["FAS", "SAFFL"],
+      ["FAS", "ITTFL"],
+      ["FAS", "EFFFL"]
+    ],
+    "column_mapping_blacklist": {
+      "global": [
+        ["ASEQ", "RACEN"],
+        ["SITEGR1N", "EDUCLVL"],
+        ["RACEGR1N", "RACEN"]
+      ],
+      "by_dataset": {}
+    },
+    "dataset_key_priority": {
+      "ADLBC": [["USUBJID", "VISITNUM"], ["USUBJID", "ADT"]],
+      "ADLBH": [["USUBJID", "ADT"]],
+      "ADLBHY": [["USUBJID", "ADT"]],
+      "ADQSADAS": [["USUBJID", "PARAMCD", "ADT"]],
+      "ADQSCIBC": [["USUBJID", "ADT"]],
+      "ADSL": [["USUBJID"]],
+      "ADTTE": [["USUBJID"]],
+      "ADVS": [["USUBJID", "VSSEQ"], ["USUBJID", "PARAMCD", "ADT"]]
+    },
+    "pivot_policy_v3": {
+      "phase_b_threshold": 0.2,
+      "phase_c_threshold": 0.2,
+      "require_type_compat": true
+    },
+    "cell_comparability_threshold": 0.05
+  }
+}

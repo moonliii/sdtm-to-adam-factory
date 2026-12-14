@@ -1,0 +1,195 @@
+{
+  "policy_version": "2026-03-14",
+  "repair_rounds": 2,
+  "variable_alias_groups": {
+    "SITENO": [
+      "SITEID"
+    ],
+    "SITEID": [
+      "SITENO"
+    ],
+    "TREAT": [
+      "TRT01A",
+      "TRT01P",
+      "ARM",
+      "ARMCD"
+    ],
+    "TRT01A": [
+      "TREAT",
+      "TRT01P",
+      "ARM",
+      "ARMCD"
+    ],
+    "TRT01P": [
+      "TREAT",
+      "TRT01A",
+      "ARM",
+      "ARMCD"
+    ],
+    "TRTP": [
+      "TRT01P",
+      "TRTA",
+      "ARM",
+      "ARMCD"
+    ],
+    "TRTA": [
+      "TRT01A",
+      "TRTP",
+      "ARM",
+      "ARMCD"
+    ],
+    "FAS": [
+      "ITTFL",
+      "SAFFL",
+      "EFFFL"
+    ],
+    "PPS": [
+      "EFFFL",
+      "ITTFL"
+    ],
+    "SS": [
+      "SAFFL",
+      "ITTFL"
+    ],
+    "SUBJID": [
+      "USUBJID"
+    ],
+    "AVISIT": [
+      "VISIT",
+      "AVISITN"
+    ],
+    "AVISITN": [
+      "VISITNUM",
+      "AVISIT"
+    ],
+    "PARAMCD": [
+      "PARAM",
+      "PARAMN"
+    ],
+    "PARAM": [
+      "PARAMCD",
+      "PARAMN"
+    ],
+    "CNSR": [],
+    "STARTDT": [
+      "ASTDT",
+      "RFSTDTC"
+    ]
+  },
+  "standard_rules": {
+    "USUBJID": "Directly copy SDTM.DM.USUBJID.",
+    "STUDYID": "Directly copy SDTM.DM.STUDYID.",
+    "SUBJID": "Directly copy SDTM.DM.SUBJID; fallback split from USUBJID.",
+    "AGE": "Use SDTM.DM.AGE if available.",
+    "SEX": "Directly copy SDTM.DM.SEX.",
+    "RACE": "Directly copy SDTM.DM.RACE.",
+    "ARM": "Directly copy SDTM.DM.ARM.",
+    "ARMCD": "Directly copy SDTM.DM.ARMCD.",
+    "TRT01A": "Derive first actual treatment from SDTM.EX.",
+    "TRT01P": "Derive planned treatment from SDTM.DM or protocol mapping.",
+    "RFSTDTC": "Directly copy SDTM.DM.RFSTDTC.",
+    "RFENDTC": "Directly copy SDTM.DM.RFENDTC.",
+    "PARAM": "Derive from source test name field.",
+    "PARAMCD": "Derive from source test code field.",
+    "AVAL": "Derive from standardized numeric result field.",
+    "ADT": "Derive analysis date from source date field.",
+    "ASTDT": "Derive event start analysis date from source.",
+    "AENDT": "Derive event end analysis date from source.",
+    "VISIT": "Directly copy source VISIT.",
+    "VISITNUM": "Directly copy source VISITNUM.",
+    "AGEGR1": "根据AGE分组：AGE<65为'<65'，65<=AGE<=80为'65-80'，AGE>80为'>80'。",
+    "AGEGR1N": "AGEGR1的数值编码：<65=1，65-80=2，>80=3。",
+    "TRTDUR": "治疗持续天数=TRTEDT-TRTSDT+1，日期缺失时置缺失。",
+    "BMIBL": "基线BMI=WEIGHTBL/(HEIGHTBL/100)^2，身高或体重缺失时置缺失。",
+    "CHG": "变化值=AVAL-BASE，BASE缺失时CHG置缺失。",
+    "PCHG": "变化百分比=CHG/BASE*100，BASE为0或缺失时PCHG置缺失。",
+    "ABLFL": "基线标志：每个PARAMCD的最后一次治疗前观测标记为'Y'。",
+    "ADY": "分析相对天数：ADT>=RFSTDTC时ADY=ADT-RFSTDTC+1，ADT<RFSTDTC时ADY=ADT-RFSTDTC。",
+    "TRTEMFL": "治疗期间出现标志：ASTDT>=TRTSDT且(ASTDT<=TRTEDT或TRTEDT缺失)时为'Y'。",
+    "AOCCFL": "首次发生标志：每个受试者的首次事件记录标记为'Y'，其余为空。",
+    "AOCCSFL": "按SOC首次发生标志：每个受试者+SOC组合的首次记录标记为'Y'。",
+    "AOCCPFL": "按PT首次发生标志：每个受试者+PT组合的首次记录标记为'Y'。"
+  },
+  "subject_level_enrichment_columns": [
+    "USUBJID",
+    "SUBJID",
+    "STUDYID",
+    "SITEID",
+    "AGE",
+    "AGEU",
+    "SEX",
+    "RACE",
+    "ETHNIC",
+    "ARM",
+    "ARMCD",
+    "ACTARM",
+    "ACTARMCD",
+    "TRTP",
+    "TRTPN",
+    "TRTA",
+    "TRTAN",
+    "TRTSDT",
+    "TRTEDT",
+    "SAFFL",
+    "ITTFL",
+    "EFFFL",
+    "COMP8FL",
+    "COMP16FL",
+    "COMP24FL"
+  ],
+  "dataset_filter_hints": {
+    "ADQSNPIX": {
+      "include_keywords": [],
+      "include_patterns_by_column": {
+        "PARAMCD": [
+          "^NPITM\\d{2}S$",
+          "^NPTOT(MN)?$"
+        ]
+      },
+      "prefer_total_only": false,
+      "min_keep_ratio": 0.001,
+      "max_keep_ratio": 0.95,
+      "min_keep_rows": 30
+    },
+    "ADQSCIBC": {
+      "include_keywords": [
+        "CIBC",
+        "CIBIC",
+        "CLINICAL IMPRESSION"
+      ],
+      "include_patterns_by_column": {
+        "PARAMCD": [
+          "^CIBIC",
+          "^CIBC"
+        ],
+        "PARAM": [
+          "CIBIC",
+          "CLINICAL IMPRESSION"
+        ]
+      },
+      "prefer_total_only": true,
+      "min_keep_ratio": 0.001,
+      "max_keep_ratio": 0.95,
+      "min_keep_rows": 30
+    },
+    "ADQSADAS": {
+      "include_keywords": [
+        "ADAS"
+      ],
+      "include_patterns_by_column": {
+        "PARAMCD": [
+          "^ACI",
+          "^ACTOT"
+        ],
+        "PARAM": [
+          "ADAS",
+          "COG"
+        ]
+      },
+      "prefer_total_only": false,
+      "min_keep_ratio": 0.02,
+      "max_keep_ratio": 0.95,
+      "min_keep_rows": 30
+    }
+  }
+}

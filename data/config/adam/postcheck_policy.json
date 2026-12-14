@@ -1,0 +1,22 @@
+{
+  "policy_version": "2026-03-14",
+  "repair_rounds": {
+    "step1": 2,
+    "step2": 2,
+    "step3": 2
+  },
+  "thresholds": {
+    "missing_anchor_critical_count": 2,
+    "min_selected_count_for_ratio_rule": 10,
+    "max_missing_selected_ratio": 0.5,
+    "adsl_duplicate_usubjid_abs": 5,
+    "adsl_duplicate_usubjid_ratio": 0.1,
+    "min_usubjid_non_null_warn_ratio": 0.98,
+    "min_usubjid_non_null_critical_ratio": 0.2,
+    "critical_anchor_columns": [
+      "USUBJID"
+    ],
+    "max_rows_per_subject_warn": 200.0,
+    "max_rows_per_subject_critical": 350.0
+  }
+}

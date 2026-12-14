@@ -1,0 +1,495 @@
+{
+  "policy_version": "2026-03-14",
+  "adam_sdtm_one_to_one_map": [
+    {
+      "adam_dataset": "ADSL",
+      "sdtm_domain": "SL",
+      "adam_class": "ADSL"
+    },
+    {
+      "adam_dataset": "ADSL2",
+      "sdtm_domain": "SL2",
+      "adam_class": "ADSL"
+    },
+    {
+      "adam_dataset": "ADSL3",
+      "sdtm_domain": "SL3",
+      "adam_class": "ADSL"
+    },
+    {
+      "adam_dataset": "ADSL4",
+      "sdtm_domain": "SL4",
+      "adam_class": "ADSL"
+    },
+    {
+      "adam_dataset": "ADSLL",
+      "sdtm_domain": "SL",
+      "adam_class": "ADSL"
+    },
+    {
+      "adam_dataset": "ADACR",
+      "sdtm_domain": "ACR",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADACR2",
+      "sdtm_domain": "ACR2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADACR3",
+      "sdtm_domain": "ACR3",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADAE",
+      "sdtm_domain": "AE",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADAEHQ",
+      "sdtm_domain": "AEHQ",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADANS",
+      "sdtm_domain": "ANS",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADBM",
+      "sdtm_domain": "BM",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADCLTR",
+      "sdtm_domain": "CLTR",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADCLTR2",
+      "sdtm_domain": "CLTR2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADCM",
+      "sdtm_domain": "CM",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADCMHQ",
+      "sdtm_domain": "CMHQ",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADCO",
+      "sdtm_domain": "CO",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADCOM",
+      "sdtm_domain": "COM",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADDC",
+      "sdtm_domain": "DC",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADDC2",
+      "sdtm_domain": "DC2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADDE",
+      "sdtm_domain": "DE",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADDEHQ",
+      "sdtm_domain": "DEHQ",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADDM",
+      "sdtm_domain": "DM",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADDS",
+      "sdtm_domain": "DS",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADDS3",
+      "sdtm_domain": "DS3",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADDS4",
+      "sdtm_domain": "DS4",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADDV",
+      "sdtm_domain": "DV",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADDVHQ",
+      "sdtm_domain": "DVHQ",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADECD",
+      "sdtm_domain": "ECD",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADECD2",
+      "sdtm_domain": "ECD2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADEG",
+      "sdtm_domain": "EG",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADEOCT",
+      "sdtm_domain": "EOCT",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADEOCT2",
+      "sdtm_domain": "EOCT2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADEOCT3",
+      "sdtm_domain": "EOCT3",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADEOCT4",
+      "sdtm_domain": "EOCT4",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADIE",
+      "sdtm_domain": "IE",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADII",
+      "sdtm_domain": "II",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADIL",
+      "sdtm_domain": "IL",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADLBBB",
+      "sdtm_domain": "LBBB",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADLBBHCG",
+      "sdtm_domain": "LBBHCG",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADLBBR",
+      "sdtm_domain": "LBBR",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADLBCG",
+      "sdtm_domain": "LBCG",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADLBSER",
+      "sdtm_domain": "LBSER",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADLBUR",
+      "sdtm_domain": "LBUR",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADLCV",
+      "sdtm_domain": "LCV",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADMD",
+      "sdtm_domain": "MD",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADMH",
+      "sdtm_domain": "MH",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADMH2",
+      "sdtm_domain": "MH2",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADMH5",
+      "sdtm_domain": "MH5",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADMH5HQ",
+      "sdtm_domain": "MH5HQ",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADMH6",
+      "sdtm_domain": "MH6",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADMH6HQ",
+      "sdtm_domain": "MH6HQ",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADMH7",
+      "sdtm_domain": "MH7",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADMH7HQ",
+      "sdtm_domain": "MH7HQ",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADMHHQ",
+      "sdtm_domain": "MHHQ",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADMO",
+      "sdtm_domain": "MO",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADMO2",
+      "sdtm_domain": "MO2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADMO3",
+      "sdtm_domain": "MO3",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADMO4",
+      "sdtm_domain": "MO4",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADMO5",
+      "sdtm_domain": "MO5",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADNC",
+      "sdtm_domain": "NC",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADNC2",
+      "sdtm_domain": "NC2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADNC3",
+      "sdtm_domain": "NC3",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADOO",
+      "sdtm_domain": "OO",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADOO2",
+      "sdtm_domain": "OO2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADOO3",
+      "sdtm_domain": "OO3",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADPD",
+      "sdtm_domain": "PD",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADPD2",
+      "sdtm_domain": "PD2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADPR",
+      "sdtm_domain": "PR",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADPR2",
+      "sdtm_domain": "PR2",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADPR3",
+      "sdtm_domain": "PR3",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADPR4",
+      "sdtm_domain": "PR4",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADQRS",
+      "sdtm_domain": "QRS",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADREOP",
+      "sdtm_domain": "REOP",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADREOPHQ",
+      "sdtm_domain": "REOPHQ",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADSAE",
+      "sdtm_domain": "SAE",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADSAEHQ",
+      "sdtm_domain": "SAEHQ",
+      "adam_class": "OCCDS"
+    },
+    {
+      "adam_dataset": "ADSE",
+      "sdtm_domain": "SE",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADSO",
+      "sdtm_domain": "SO",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADSO2",
+      "sdtm_domain": "SO2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADSO3",
+      "sdtm_domain": "SO3",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADSV",
+      "sdtm_domain": "SV",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADSV2",
+      "sdtm_domain": "SV2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADSV2HQ",
+      "sdtm_domain": "SV2HQ",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADSV3",
+      "sdtm_domain": "SV3",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADSV4",
+      "sdtm_domain": "SV4",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADSV5",
+      "sdtm_domain": "SV5",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADVA",
+      "sdtm_domain": "VA",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADVE",
+      "sdtm_domain": "VE",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADVIS",
+      "sdtm_domain": "VIS",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADVIS2",
+      "sdtm_domain": "VIS2",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADVIS3",
+      "sdtm_domain": "VIS3",
+      "adam_class": "BDS"
+    },
+    {
+      "adam_dataset": "ADVS",
+      "sdtm_domain": "VS",
+      "adam_class": "BDS"
+    }
+  ],
+  "multi_source_sdtm": {
+    "ADTTE": [
+      "DM",
+      "DS",
+      "AE"
+    ],
+    "ADTTE2": [
+      "DM",
+      "DS",
+      "AE"
+    ]
+  },
+  "primary_source_override": {
+    "ADSL": "DM",
+    "ADSL2": "DM",
+    "ADSL3": "DM",
+    "ADSL4": "DM",
+    "ADSLL": "DM",
+    "ADLBC": "LB",
+    "ADLBH": "LB",
+    "ADLBHY": "LB",
+    "ADQSADAS": "QS",
+    "ADQSCIBC": "QS",
+    "ADQSNPIX": "QS"
+  }
+}
